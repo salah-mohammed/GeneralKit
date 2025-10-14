@@ -31,12 +31,12 @@ class PostRequest:AppBaseRequest{
     override var header : HTTPHeaders?{
         return nil
     }
-    override var parameters:Parameters{
+    override var parameters:Parameters?{
         var parameters =  super.parameters
         switch self.route{
         case .list:
-            parameters["_limit"]=10
-            parameters["_start"]=self.offset
+            parameters?["_limit"]=10
+            parameters?["_start"]=self.offset
 
             break;
         }

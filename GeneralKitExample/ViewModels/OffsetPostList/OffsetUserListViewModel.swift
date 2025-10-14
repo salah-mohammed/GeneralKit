@@ -10,7 +10,6 @@ import GeneralKit
 import Alamofire
 import ObjectMapper
 import AlamofireObjectMapper
-//https://island-bramble.glitch.me/data?page=1
 class OffsetUserListViewModel:NSObject,ObservableObject{
     @Published  var list:[Post] = []
     var paginationManager:PaginationManager<BaseResponse>=PaginationManager<BaseResponse>.init()

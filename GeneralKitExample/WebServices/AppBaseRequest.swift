@@ -18,9 +18,9 @@ class AppBaseRequest:BaseRequest{
     override var token:String?{
         return nil;
     }
-    override var parameters:Parameters{
-        var tempParameters =  super.parameters;
-        
+    override var parameters:Parameters?{
+        var tempParameters = Parameters()
+
         if let page:String = self.page{
             // MARK: - PaginationResponseHandler if api base on page number
             tempParameters["page"] = page

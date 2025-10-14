@@ -35,7 +35,7 @@ class NewRequest:AppBaseRequest{
     override var header : HTTPHeaders?{
         return nil
     }
-    override var parameters:Parameters{
+    override var parameters:Parameters?{
        var parameters =  super.parameters
         switch self.route{
         case .firstRequest(_):
@@ -43,7 +43,7 @@ class NewRequest:AppBaseRequest{
         case .secondRequest(_):
             break;
         case .multipartRequest(s_phone: let s_phone, image: _):
-            parameters["s_phone"]=s_phone
+            parameters?["s_phone"]=s_phone
             break;
         }
         return parameters;

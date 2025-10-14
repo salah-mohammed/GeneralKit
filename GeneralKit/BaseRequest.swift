@@ -34,9 +34,8 @@ open class BaseRequest:NSObject{
     open  var token:String?{
         return nil;
     }
-    open var parameters:Parameters{
-      var tempParameters =  Parameters()
-        return tempParameters
+    open var parameters:Parameters?{
+        return nil
     } // request paramter
     open  var type:HTTPMethod!{
        return nil

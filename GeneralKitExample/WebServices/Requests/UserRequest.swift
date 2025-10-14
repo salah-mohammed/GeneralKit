@@ -48,7 +48,7 @@ class UserRequest:BaseRequest{
     override var header : HTTPHeaders?{
         return nil
     }
-    override var parameters:Parameters{
+    override var parameters:Parameters?{
         let parameters =  super.parameters
         switch self.route{
         case .users_simulateRemoteResponse:
