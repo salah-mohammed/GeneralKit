@@ -95,18 +95,22 @@ public class RequestOperationBuilder<T:Mappable>:NSObject,ObservableObject{
         return (self.baseRequest?.multiPartObjects.count ?? 0) > 0 || self.multipart
     }
     // MARK: build
-    func paramters()->Parameters{
-        var dic = Parameters();
-        for object in (self.baseRequest?.parameters ?? Parameters()){
-            let key = object.key
-            if var  value :  String = object.value as? String{
-                value = value.bs_arNumberToEn()
-                dic[key]=value;
-            }else{
-                dic[key]=object.value;
+    func paramters()->Parameters?{
+        if let tempParameters:Parameters = self.baseRequest?.parameters{
+            var dic = Parameters();
+            for object in tempParameters{
+                let key = object.key
+                if var  value :  String = object.value as? String{
+                    value = value.bs_arNumberToEn()
+                    dic[key]=value;
+                }else{
+                    dic[key]=object.value;
+                }
             }
+            return dic
+        }else{
+         return nil
         }
-        return dic;
     }
     @discardableResult public func build()->Self{
         if self.isMultipart{
