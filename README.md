@@ -19,7 +19,7 @@ A complete Swift framework to supercharge networking and data handling in UIKit 
 
 * It is a Data management Library  support HTTP networking.
 * Data display management in UITableView and UICollectionView,In an easy and simple way and with the least possible code by GeneralKit tools.
-* Pagination.
+* Pagination by page number and offset.
 * Support UIKit and SwiftUI(WithExample).
 * Very clean code.
 * Tools to present data in UITableView and UICollectionView.
@@ -385,21 +385,20 @@ RequestBuilder.shared.waitingView { value in
 }
 ```
 # How used (Webservice and SwiftUI):
-- List with Pagination Example
+- List with Pagination Example by (Page number)
 ```swift
 import Foundation
 import GeneralKit
 import Alamofire
 import ObjectMapper
 import AlamofireObjectMapper
-
 typealias ActionHandler = ()->Void
-class ItemsViewModel:NSObject,ObservableObject{
+class PageUserListViewModel:NSObject,ObservableObject{
     @Published  var list:[User] = []
     var paginationManager:PaginationManager<BaseResponse>=PaginationManager<BaseResponse>.init()
-    var paginationResponseHandler:PaginationResponseHandler
+    var paginationResponseHandler:PagePaginationResponseHandler
     override init() {
-        paginationResponseHandler=PaginationResponseHandler.init(self.paginationManager);
+        paginationResponseHandler=PagePaginationResponseHandler.init(self.paginationManager);
         super.init();
         paginationSetup();
 
@@ -420,18 +419,65 @@ class ItemsViewModel:NSObject,ObservableObject{
         paginationManager.baseRequest(UserRequest.init(.users));
         self.paginationManager.responseHandler { response in
             ResponseHandler.check(response,{ baseResponse in
-                
+                if self.paginationManager.currentPage == 1{
+                    self.list = baseResponse.users
+                }else{
+                    self.list.append(contentsOf: baseResponse.users)
+                }
             })
-            if response.value?.pagination?.i_current_page == 1{
-                self.list = response.value?.users ?? []
-            }else{
-                self.list.append(contentsOf: response.value?.users ?? [])
-            }
+
         }
         self.paginationManager.start();
     }
 }
 ```
+- List with Pagination Example by (Offset)
+```swift
+
+import Foundation
+import GeneralKit
+import Alamofire
+import ObjectMapper
+import AlamofireObjectMapper
+class OffsetUserListViewModel:NSObject,ObservableObject{
+    @Published  var list:[Post] = []
+    var paginationManager:PaginationManager<BaseResponse>=PaginationManager<BaseResponse>.init()
+    var paginationResponseHandler:OffsetPaginationResponseHandler
+    override init() {
+        paginationResponseHandler=OffsetPaginationResponseHandler.init(self.paginationManager);
+        super.init();
+        paginationSetup();
+        
+        
+    }
+    func refresh()->ActionHandler{
+        let actionHandler = {
+            self.paginationManager.start();
+        }
+        return actionHandler;
+    }
+    func loadMore()->ActionHandler{
+        let actionHandler = {
+        self.paginationManager.loadNextPage();
+        }
+        return actionHandler;
+    }
+    func paginationSetup(){
+        paginationManager.baseRequest(PostRequest.init(.list));
+        self.paginationManager.responseHandler { response in
+            ResponseHandler.check(response,{ baseResponse in
+                            if self.paginationManager.currentPage == 1{
+                                self.list = baseResponse.posts
+                            }else{
+                                self.list.append(contentsOf: baseResponse.posts)
+                            }
+            })
+        }
+        self.paginationManager.start();
+    }
+}
+```
+
 #Result:
 it is very important framework for IOS developers to create IOS project with minimum code.
 
