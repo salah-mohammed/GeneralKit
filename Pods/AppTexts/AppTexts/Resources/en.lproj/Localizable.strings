@@ -1,255 +1,252 @@
-/* 
-  Localizable.strings
-  AppTexts
+/*
+ Localizable.strings
+ Baseproject
+ 
+ Created by SalahMohamed on 13/02/2023.
+ 
+ */
+// MARK:------------------------------------AppTexts-----------------------------------
+// MARK:Constants
+"Common.Monthly"="Monthly";
+"Common.Daily"="Daily";
+"Common.Weekly"="Weekly";
+"Common.Yearly"="Yearly";
 
-  Created by SalahMohamed on 18/10/2022.
-  
-*/
-// Constants
-"All"="All";
-"DownloadAll"="DownloadAll";
-"CantNotOpenLink"="Can't open this link";
-"Choose"="Choose";
-"Ok"="Ok";
-"Cancel"="Cancel";
-"Done"="Done";
-"Yes"="Yes";
-"No"="No";
-"Update"="Update";
-"Save"="Save";
-"Complete"="Complete";
-"Verify"="Verify";
-"Logout"="Logout";
-"Settings"="Settings";
-"Appearance"="Appearance";
-"DoneSuccessfully"="Done successfully";
-"Attention"="Attention";
-"Error"="Error";
-"AnErrorOccurred"="An unexpected error occurred";
-"Send"="Send";
-"Year"="Year";
-"Clear"="Clear";
+"All" = "All";
+"DownloadAll" = "DownloadAll";
+"CantNotOpenLink" = "Can't open this link";
+"Choose" = "Choose";
+"Ok" = "Ok";
+"Cancel" = "Cancel";
+"Done" = "Done";
+"Yes" = "Yes";
+"No" = "No";
+"Update" = "Update";
+"Save" = "Save";
+"Complete" = "Complete";
+"Verify" = "Verify";
+"Logout" = "Logout";
+"Settings" = "Settings";
+"Appearance" = "Appearance";
+"DoneSuccessfully" = "Done successfully";
+"Attention" = "Attention";
+"Error" = "Error";
+"An error occurred" = "An error occurred";
+"Send" = "Send";
+"Year" = "Year";
+"Clear" = "Clear";
 "Sort" = "Sort";
 "SortBy" = "Sort by";
-"Home"="Home";
-"SeeAll"="See All";
-"Favorite"="Favorite";
-"Signin"="Sign in";
-"Change"="Change";
-"Edit"="Edit";
-"KM"="%@ km";
+"Home" = "Home";
+"SeeAll" = "See All";
+"Favorite" = "Favorite";
+"Signin" = "Sign in";
+"Change" = "Change";
+"Edit" = "Edit";
+"KM" = "%@ km";
 "ShowMore" = "show more";
 "ShowLess" = "show less";
-"Filter"="Filter";
+"Filter" = "Filter";
 "SearchResult" = "Search Result";
 "Add" = "Add";
-"Back"="Back";
-"Activate"="Activate";
-"Next"="Next";
-"Previous"="Previous";
-"WriteAComment"="Write a comment";
-"Attachments"="Attachments";
-"Continue"="Continue";
-"ClearAll"="Clear All";
-"File"="File";
-"Photo"="Photo";
-"ProfilePicture"="Profile Picture";
-// Alerts
-"AlertMessageLogoutConfirmation"="Do you want to log out";
-"Unauthorized" = "There is UnExpected Error , You Should relogin know .";
-"TitleChangeLanguage" = "Do you want Change Language?";
-"SubTitleChangeLanguage" = "The app will close and you have to open it again";
-"SupportLater"="This feature will be supported later";
-"LanguageChangedSuccessfully" = "Language changed successfully";
-"ChooseCountry"="Sorry, Choose Country";
-"General.QuestionYesNo"="Are you sure you want to %@?";
-
-"General.QuestionYesNo.Delete"="Are you sure you want to delete this %@?";
-"General.QuestionYesNo.Add"="Are you sure you want to add this %@?";
-"General.QuestionYesNo.Edit"="Are you sure you want to edit this %@?";
-"General.QuestionYesNo.Save"="Are you sure you want to save this %@?";
-"General.QuestionYesNo.Send"="Are you sure you want to send this %@?";
-"General.QuestionYesNo.Change"="Are you sure you want to change this %@?";
-
-"General.Successfully"="%@ done in successfully";
-"General.Deleted.Successfully"="This %@ has been deleted successfully";
-"General.Added.Successfully" = "This %@ has been Added Successfully";
-"General.Edited.Successfully" = "This %@ has been Edited Successfully";
-"General.Saved.Successfully" = "This %@ has been Saved Successfully";
-"General.Sent.Successfully" = "This %@ has been Sent Successfully";
-"General.Changed.Successfully" = "This %@ has been Changed Successfully";
-"General.Uploaded.Successfully" = "This %@ has been Uploaded Successfully";
-
-"General.Deleted.Successfully.New"="This has been deleted successfully";
-"General.Added.Successfully.New" = "This has been Added Successfully";
-"General.Edited.Successfully.New" = "This has been Edited Successfully";
-"General.Saved.Successfully.New" = "This has been Saved Successfully";
-"General.Sent.Successfully.New" = "This has been Sent Successfully";
-"General.Changed.Successfully.New" = "This has been Changed Successfully";
-"General.Uploaded.Successfully.New" = "This has been Uploaded Successfully";
-
-//Titles
-"ContactUs"="Contact Us";
-"TermsAndConditions"="Terms and Conditions";
-"Notifications"="Notifications";
-"RateApp"="Rate App";
-"AboutApp"="About App";
-"PrivacyPolicy"="Privacy Policy";
-"Login"="Login";
-"Register"="Register";
-"Profile"="Profile";
-"EditProfile"="Edit Profile";
-"Search"="Search";
-"Language"="Language";
-"From"="From";
-"To"="To";
-"Registration"="Registration";
-"Chat"="Chat";
-"AccountInformation"="Account Information";
-"Skip"="Skip";
-"Join"="Join";
-"Delete"="Delete";
-"PaymentSuccessful"="Your payment was successful";
-"MyAccount"="My Account";
-"Pending"="Pending";
-"Confirmed"="Confirmed";
-"Cancelled"="Cancelled";
-"Unconfirmed"="Unconfirmed";
-"Confirm"="Confirm";
-"Version"="Version";
-"ForgotPassword"="Forgot Password";
-"Male"="Male";
-"Female"="Female";
-"Other"="Other";
-"Verfiy"="Verfiy";
-"AppLanguage"="App Language";
-"ShareApp"="Share App";
-"ChangePassword"="Change Password";
-"ResendVerificationCode"="Resend Verification Code";
+"Back" = "Back";
+"Activate" = "Activate";
+"Next" = "Next";
+"Previous" = "Previous";
+"WriteAComment" = "Write a comment";
+"Attachments" = "Attachments";
+"Continue" = "Continue";
+"ClearAll" = "Clear All";
+"File" = "File";
+"Photo" = "Photo";
+"ProfilePicture" = "Profile Picture";
+"No Data To Show" = "No Data!";
+"CaptureImage" = "Capture image";
+"ChoseFromGallery" = "Chose From Gallery";
+"TakePhotoText" = "Take Photo";
+"TakeVideoText" = "Take Video";
+"NoSourcesText" = "No Sources";
+"TakeAPhotoOrASelectionFromTheGallery" = "Do you want to take a photo or a selection from the Gallery!";
+"Unselect" = "unselect";
+"HTMLDirection" = "ltr";
+"SizeValidation_lessThan" = "less than";
+"SizeValidation_equal" = "equal";
+"SizeValidation_greaterThan" = "greater than";
+"ContactUs" = "Contact Us";
+"TermsAndConditions" = "Terms and Conditions";
+"AppPolicies"="App Policies";
+"Notifications" = "Notifications";
+"RateApp" = "Rate App";
+"AboutApp" = "About App";
+"PrivacyPolicy" = "Privacy Policy";
+"Login" = "Login";
+"Register" = "Register";
+"Profile" = "Profile";
+"EditProfile" = "Edit Profile";
+"Search" = "Search";
+"Language" = "Language";
+"From" = "From";
+"To" = "To";
+"Registration" = "Registration";
+"Chat" = "Chat";
+"AccountInformation" = "Account Information";
+"Skip" = "Skip";
+"Join" = "Join";
+"Delete" = "Delete";
+"PaymentSuccessful" = "Your payment was successful";
+"MyAccount" = "My Account";
+"Pending" = "Pending";
+"Confirmed" = "Confirmed";
+"Cancelled" = "Cancelled";
+"Unconfirmed" = "Unconfirmed";
+"Confirm" = "Confirm";
+"Version" = "Version";
+"ForgotPassword" = "Forgot Password";
+"Male" = "Male";
+"Female" = "Female";
+"Other" = "Other";
+"Verfiy" = "Verfiy";
+"AppLanguage" = "App Language";
+"ShareApp" = "Share App";
+"ChangePassword" = "Change Password";
+"ResendVerificationCode" = "Resend Verification Code";
 "CompleteProfile" ="Complete Profile";
-"Instructions"="Instructions";
-"RateUs"="Rate Us";
-"Price"="Price";
-"ExpiryDate"="Expiry date";
-"UsagePolicy"="Usage policy";
-"Verification"="Verification";
-"Item"="Item";
-"Product"="Product";
-// Fields
-"FirstName"="Firstname";
-"LastName"="Lastname";
-"FullName"="Fullname";
-"UserName"="Username";
-"Password"="Password";
-"ConfirmPassword"="Confirm Password";
-"NewPassword"="New Password";
-"Address"="Address";
-"AddressDetails"="Address details";
-"City"="City";
-"Region"="Region";
-"MobileNumber"="Mobile Number";
-"Title"="Title";
-"Description"="Description";
-"Details"="Details";
-"NoData"="No Data";
-"Email"="Email";
-"Gender"="Gender";
-"DateOfBirth"="Date Of Birth";
-"Location"="Location";
-"Requirements"="Requirements";
-"MessageTitle"="Message Title";
-"MessageBody"="Message Body";
-"VerificationCode"="Verification Code";
-"Country"= "Country";
-"ChatTextMessagePlaceholder"="Write your message ...";
-"Message" = "Message";
-"AddressOnMap"="Address On Map";
-"CurrentLocation" = "Current location";
-"SearchHere"="Search here";
-"Nationality"="Nationality";
-"DrivingLicense"="Driving License";
-"BirthCertificate"="Birth Certificate";
-"UniversityCertificate"="University Certificate";
-"Governorate"="Governorate";
-"Street"="Street";
-"Neighborhood"="Neighborhood";
-"ApartmentNo"="Apartment No";
-"BuildingNo"="Building No";
-"FloorNo"="Floor No";
-//Other
-"Category"="Category";
-"ChooseCategory"="Choose Category";
+"Instructions" = "Instructions";
+"RateUs" = "Rate Us";
+"Price" = "Price";
+"ExpiryDate" = "Expiry date";
+"UsagePolicy" = "Usage policy";
+"Verification" = "Verification";
+"Item" = "Item";
+"Product" = "Product";
+"AboutUS" = "About Us";
+"English" = "English";
+"Arabic" = "Arabic";
+"Signout" = "Sign out";
+"Info" = "Info";
+"Categories" = "Categories";
+"Favorites" = "Favorites";
+"Rate" = "Rate";
+"Orders" = "Orders";
+"MyOrders" = "My Orders";
+"Total" = "Total";
+"Category" = "Category";
+"ChooseCategory" = "Choose Category";
+"NoSubscription"="No purchases";
+"SubscriptionSucess"="Successfully subscribed";
+"PurchaseRestored"="Purchase has been restored";
+"Subscribe"="Subscribe now";
+"Premium"="Premium";
 
-// validation
-"NotValid"="Sorry, Invalid %@";
-"FieldRequired"="Sorry, The %@ Field is required";
-"Required"="Sorry, The %@ is required";
-"PleaseChoose"="Sorry, choose %@ please";
-"PleaseEnter"="Sorry, please enter %@";
-"EnterAllFields"="Please enter all fields";
-"FileSizeLessThanMB"="File size must be less than %@ MB";
-"PasswordNotMatch"="Sorry, Password does not match";
-"PasswordMustHave6"="Sorry,Password must be more than six characters";
+// MARK: Alerts
+"AlertMessageLogoutConfirmation" = "Do you want to log out";
+"Unauthorized" = "The session has expired, please log in again";
+"TitleChangeLanguage" = "Do you want to Change Language?";
+"SubTitleChangeLanguage" = "The app will close and you have to open it again";
+"SupportLater" = "This feature will be supported later";
+"LanguageChangedSuccessfully" = "Language changed successfully";
+"ResetPasswordSuccess" = "Password reset successfully done.";
+"ResetCodeToResetPasswordSuccess" = "Password reset code sent successfully.";
+"LoginIsRequired" = "Please log in to get the most of the benefits from the App!" ;
+"VerificationCodeHasBeenSent" = "The verification code has been sent to the number you entered";
+"FeatureForLoginedUsers" = "This feature is only for registrants in the application \n Do you want to log in?";
+
+// MARK:Quesstion Meesages.
+"QuestionYesNo" = "Are you sure you want to %@?";
+"QuestionYesNo_Delete" = "Are you sure you want to delete this %@?";
+"QuestionYesNo_Add" = "Are you sure you want to add this %@?";
+"QuestionYesNo_Edit" = "Are you sure you want to edit this %@?";
+"QuestionYesNo_Save" = "Are you sure you want to save this %@?";
+"QuestionYesNo_Send" = "Are you sure you want to send this %@?";
+"QuestionYesNo_Change" = "Are you sure you want to change this %@?";
+
+"QuestionYesNo_Delete_New" = "Are you sure you want to delete?";
+"QuestionYesNo_Add_New" = "Are you sure you want to add?";
+"QuestionYesNo_Edit_New" = "Are you sure you want to edit?";
+"QuestionYesNo_Save_New" = "Are you sure you want to save?";
+"QuestionYesNo_Send_New" = "Are you sure you want to send?";
+"QuestionYesNo_Change_New" = "Are you sure you want to change?";
+// MARK:Success Messagaes
+"Successfully" = "%@ done in successfully";
+"Deleted_Successfully" = "This %@ has been deleted successfully";
+"Added_Successfully" = "This %@ has been Added Successfully";
+"Edited_Successfully" = "This %@ has been Edited Successfully";
+"Saved_Successfully" = "This %@ has been Saved Successfully";
+"Sent_Successfully" = "This %@ has been Sent Successfully";
+"Changed_Successfully" = "This %@ has been Changed Successfully";
+"Uploaded_Successfully" = "This %@ has been Uploaded Successfully";
+
+"Deleted_Successfully_New" = "This has been deleted successfully";
+"Added_Successfully_New" = "This has been Added Successfully";
+"Edited_Successfully_New" = "This has been Edited Successfully";
+"Saved_Successfully_New" = "This has been Saved Successfully";
+"Sent_Successfully_New" = "This has been Sent Successfully";
+"Changed_Successfully_New" = "This has been Changed Successfully";
+"Uploaded_Successfully_New" = "This has been Uploaded Successfully";
+
+
+// MARK:Fields
+"FirstName" = "Firstname";
+"LastName" = "Lastname";
+"FullName" = "Full Name";
+"UserName" = "User Name";
+"Password" = "Password";
+"ConfirmPassword" = "Confirm Password";
+"NewPassword" = "New Password";
+"Address" = "Address";
+"AddressDetails" = "Address details";
+"City" = "City";
+"Region" = "Region";
+"MobileNumber" = "Mobile Number";
+"Title" = "Title";
+"Description" = "Description";
+"Details" = "Details";
+"NoData" = "No Data";
+"Email" = "Email";
+"Gender" = "Gender";
+"DateOfBirth" = "Date Of Birth";
+"Location" = "Location";
+"Requirements" = "Requirements";
+"MessageTitle" = "Message Title";
+"MessageBody" = "Message Body";
+"VerificationCode" = "Verification Code";
+"Country"= "Country";
+"ChatTextMessagePlaceholder" = "Write your message ...";
+"Message" = "Message";
+"AddressOnMap" = "Address On Map";
+"CurrentLocation" = "Current location";
+"SearchHere" = "Search here";
+"ClickHere" = "Click Here";
+"Nationality" = "Nationality";
+"DrivingLicense" = "Driving License";
+"BirthCertificate" = "Birth Certificate";
+"UniversityCertificate" = "University Certificate";
+"Governorate" = "Governorate";
+"Street" = "Street";
+"Neighborhood" = "Neighborhood";
+"ApartmentNo" = "Apartment No";
+"BuildingNo" = "Building No";
+"FloorNo" = "Floor No";
+"BirthDay" = "Birth Day";
+"Name" = "Name";
+"OldPassword" = "Old Password";
+// MARK:validation
+"NotValid" = "Sorry, Invalid %@";
+"FieldRequired" = "Sorry, The %@ Field is required";
+"Required" = "Sorry, The %@ is required";
+"PleaseChoose" = "Sorry, choose %@ please";
+"PleaseEnter" = "Sorry, please enter %@";
+"EnterAllFields" = "Please enter all fields";
+"FileSizeLessThanMB" = "File size must be %@ %@ MB";
+"PasswordNotMatch" = "Sorry, Password does not match";
+"PasswordMustHave6" = "Sorry,Password must be more than six characters";
+"MobileDigits" = "Mobile number must be %@ digits";
+"PleaseAcceptTheTerms" = "Please accept the terms!";
+// MARK:Limit Messagaes
+"MinimumLimit" = "The Minimum limit %@";
+"MaximumLimit" = "The Maximum limit %@";
+// MARK:------------------------------------AppTexts-----------------------------------
 //dark mode
 "UIUserInterfaceStyle.unspecified.bs_title"="system";
 "UIUserInterfaceStyle.light.bs_title"="light";
 "UIUserInterfaceStyle.dark.bs_title"="dark";
-
-
-//Firebase
-"VerificationCodeError"                                                           = "You should Correct Verification Code";
-"ConnectionError"                                                                 = "check netWork connection";
-"MobileNumberIsNotValid"                                                           = "Mobile Number is not correct";
-"MobileNumberIsRequired"                                                           = "Mobile Number is required";
-"TooManyFirebaseRequests"                                                         = "You have too many activation code requests";
-
-//cutom
-"Reports"="Reports";
-"Report"="Report";
-"Total"="Total";
-"Favorites"="Favorites";
-"MyOrders"="My Orders";
-"Orders"="Orders";
-"My Offers"="My Offers";
-"Offers"="Offers";
-"Points"="Points";
-"MyPoints"="My Points";
-"OfferDetails"="Offer details";
-"Categories"="Categories";
-"Rate"="Rate";
-//
-//cutom
-"VerificationCodeHasBeenSent"="The verification code has been sent to the number you entered";
-
-
-
-
-
-"BirthDay"="Birth Day";
-"Name"="Name";
-"OldPassword"="Old Password";
-"BirthDay"="تاريخ الميلاد";
-"Name"="الاسم";
-"Info"="معلومات";
-"OldPassword"="كلمة المرور القديمة";
-"MobileDigits"="عذراً، رقم الجوال لابد أن يكون %@ خانة";
-"PleaseAcceptTheTerms" = "يرجى قبول الشروط!";
-"MobileDigits"= "Mobile number must be %@ digits";
-"PleaseAcceptTheTerms" = "Please accept the terms!";
-"AboutUS" = "من نحن";
-"English"="إنجليزي";
-"Arabic"="عربي";
-"Signout"="تسجيل الخروج";
-"AboutUS"="About Us";
-"English"="English";
-"Arabic"="Arabic";
-"Signout"="Sign out";
-"LogInSuccess"                  = "تم تسجيل الدخول بنجاح.";
-"LogOutSuccess"                 = "تم تسجيل الخروج بنحاح";
-"LogInSuccess"="logged in successfully.";
-"LogOutSuccess"="logged out successfully.";
-
-"ResetPasswordSuccess"                                                            = "Password reset successfully done.";
-"ResetCodeToResetPasswordSuccess"                                                 = "Password reset code sent successfully.";
-"ResetPasswordSuccess"                                                            = "تم إستعادة كلمة المرور بنجاح.";
-"ResetCodeToResetPasswordSuccess"                                                 = "تم إرسال رمز إعادة تعيين كلمة المرور بنجاح.";

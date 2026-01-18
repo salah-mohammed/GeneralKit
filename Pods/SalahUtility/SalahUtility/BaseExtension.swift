@@ -24,6 +24,7 @@ import MediaPlayer
 import SwiftUI
 import SafariServices
 import AppTexts
+
 //import CommonCrypto
 //    #if os(iOS) || os(watchOS) || os(tvOS)
 //        let color = UIColor.red
@@ -34,8 +35,12 @@ import AppTexts
 //    #endif
 /*    **Array**   */
 
-
-
+public func appStoreLink(_ appStoreId:String)->String{
+  return "https://itunes.apple.com/app/id\(appStoreId)"
+}
+public func developerLink(_ developerId:String)->String{
+return "https://itunes.apple.com/il/developer/salah-mohamed/id\(developerId)"
+}
 #if os(iOS)
 public var statusBarHeight:CGFloat{
     var top:CGFloat=0
@@ -395,8 +400,20 @@ public extension UIScreen{
     public func bs_KeyForValue(_ val: Value) -> Key? {
         return first(where: { $1 == val })?.0
     }
-  
 }
+//public extension Dictionary where Key:Hashable, Value:Any {
+//    func bs_json()->String?{
+//        if let theJSONData = try? JSONSerialization.data(
+//            withJSONObject: self,
+//            options: []) {
+//            let theJSONText = String(data: theJSONData,
+//                                       encoding:.utf8)
+//            return theJSONText;
+//        }
+//        return nil;
+//    }
+//}
+
 
 /*    **String**   */
 
@@ -421,6 +438,12 @@ public extension String{
 //            return item
 //        }
 //    }
+    func last(count:Int) -> String{
+    return String(self.suffix(count))
+    }
+     var bs_encodeStringUrlForArabicText:String?{
+        return self.addingPercentEncoding(withAllowedCharacters:.urlQueryAllowed)
+     }
     // remove newline from start and end of text
     var bs_removeNewline:String{
         var item = String.init(self)
@@ -442,8 +465,12 @@ public extension String{
 
         return item
     }
-    public var bs_fileURL:URL{
-        return URL.init(fileURLWithPath: self);
+    var bs_fileURL:URL?{
+        if #available(iOS 16.0, *) {
+            return URL.init(filePath: self)
+        } else {
+            return URL.init(fileURLWithPath: self)
+        }
     }
     public var isEmpty:Bool{
         return (RegularExpression.empty.matches(self))
@@ -715,13 +742,7 @@ public extension String{
         return self.bs_matches(pattern: urlPattern)
     }
     #endif
-     func bs_isValidEmail() -> Bool {
-        // print("validate calendar: \(testStr)")
-        let emailRegEx = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
-        
-        let emailTest = NSPredicate(format:"SELF MATCHES %@", emailRegEx)
-        return emailTest.evaluate(with: self)
-    }
+
      func bs_stripHTML() -> String {
         var tempString = self;
         tempString = tempString.replacingOccurrences(of: "&ndash;", with: "-")
@@ -1218,6 +1239,21 @@ public extension Double{
     }
 }
 
+
+extension Array where Element == [Int] {
+    func bs_minSum()->(sum:Int?,index:Int?)?{
+        let minSumInt = self.enumerated()
+            .map { ($0.offset, $0.element.reduce(0,+)) }
+            .min { $0.1 < $1.1 }
+        return minSumInt
+    }
+    func bs_maxSum()->(sum:Int?,index:Int?)?{
+        let minSumInt = self.enumerated()
+            .map { ($0.offset, $0.element.reduce(0,+)) }
+            .max { $0.1 < $1.1 }
+        return minSumInt
+    }
+}
  extension Array where Element == Int {
     public func bs_bigestValue() -> Int?{
         var bigestValue:Int?
@@ -1241,12 +1277,8 @@ public extension Double{
         }
         return bigestValue;
     }
-    public func bs_sum() -> Int{
-        var total = 0;
-        for object in self {
-            total = total+object;
-        }
-  
+     public func bs_sum(add:Int?=0) -> Int{
+        let total = self.reduce(add ?? 0){ (accumulator, nextValue) in accumulator + nextValue }
         return total;
     }
 }
@@ -1418,6 +1450,7 @@ public extension Collection {
         if let newElement:Iterator.Element = newElement, let index:Int = index{
                 newArray[index] = newElement
             }
+            return newArray
         }
         return nil;
         }
@@ -1482,7 +1515,7 @@ public extension Sequence {
     }
     func get(_ index:Int)->Iterator.Element?{
         var items = Array(self)
-        return index < items.count ?  items[index]: nil;
+        return (index < items.count) && (index >= 0)  ?  items[index]: nil;
     }
 }
 /*    **MKMapItem**   */
@@ -2277,12 +2310,27 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          }
  }
  /*    **UIApplication**   */
-  extension UIApplication {
-      // swiftUI
-      public var bs_swiftUINavigationController:UINavigationController?{
-          return UIApplication.shared.bs_window?.rootViewController?.children.first?.children.first as? UINavigationController
+public extension UIApplication {
+//      // swiftUI
+//      public var bs_swiftUINavigationController:UINavigationController?{
+//          return UIApplication.shared.bs_window?.rootViewController?.children.first?.children.first as? UINavigationController
+//      }
+       // used normally for keyboard
+       var bs_windowForegroundActive: UIWindow? {
+          if #available(iOS 13.0, *) {
+
+           return UIApplication.shared.connectedScenes
+              .filter {$0.activationState == .foregroundActive}
+              .map {$0 as? UIWindowScene}
+              .compactMap({$0})
+              .first?.windows
+              .filter {$0.isKeyWindow}
+              .first
+          } else {
+              return UIApplication.shared.windows.filter {$0.isKeyWindow}.first
+          }
       }
-      public var bs_window: UIWindow? {
+       var bs_window: UIWindow? {
           if #available(iOS 13.0, *) {
               return UIApplication
                   .shared
@@ -2293,20 +2341,20 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
               return UIApplication.shared.windows.filter {$0.isKeyWindow}.first
           }
      }
-     public func bs_openFilesApp(){
+      func bs_openFilesApp(){
          var fileStringUrl = "shareddocuments://"
          if let fileUrl:URL = try? URL(string:fileStringUrl){
              UIApplication.shared.open(fileUrl)
          }
       }
-    public func bs_openSetting(){
+     func bs_openSetting(){
          let settingsUrl = URL(string: UIApplication.openSettingsURLString)
          if settingsUrl != nil {
          UIApplication.shared.open(settingsUrl!)
          }
      }
 
-    public func bs_openYoutubeLink(_ stringUrl:String?){
+     func bs_openYoutubeLink(_ stringUrl:String?){
          var schemaUrl = URL.init(string:"youtube://\(stringUrl ?? "")");
          if schemaUrl != nil {
              UIApplication.shared.open(schemaUrl!, options:[:]) { (value) in
@@ -2351,7 +2399,7 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
  //        }
  //
  //    }
-     public func bs_openSocialMediaAccounts(url:URL?){
+      func bs_openSocialMediaAccounts(url:URL?){
          if let url:URL=url{
              if url.absoluteString.lowercased().contains("whatsapp") {
                  self.bs_openWhatsUp(phoneNumber: url.lastPathComponent);
@@ -2371,12 +2419,12 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
                                  self.open(url, options: [:], completionHandler: nil)
              }
          }else{
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
          }
      }
-     public func bs_openWhatsUp(phoneNumber:String?){
+      func bs_openWhatsUp(phoneNumber:String?){
          guard let phoneNumber = phoneNumber else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let fbURLWeb: URL = URL(string:"https://web.whatsapp.com/\(phoneNumber)")!
@@ -2390,9 +2438,9 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
              UIApplication.shared.open(fbURLWeb, options: [:], completionHandler: nil)
          }
      }
-    public func bs_openFacebook(id:String?){
+     func bs_openFacebook(id:String?){
          guard let facebookUID = id else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let fbURLWeb: URL = URL(string: "https://www.facebook.com/\(facebookUID)")!
@@ -2406,10 +2454,10 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
              UIApplication.shared.open(fbURLWeb, options: [:], completionHandler: nil)
          }
      }
-     public func bs_openLinkedIn(id:String?){
+      func bs_openLinkedIn(id:String?){
          //https://www.linkedin.com/in/sari-kamail-eljamal-a866b2121/
          guard let linkedinUID = id else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let linkedInURLWeb: URL = URL(string: "https://www.linkedin.com/in/\(linkedinUID)")!
@@ -2423,10 +2471,10 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
              UIApplication.shared.open(linkedInURLWeb, options: [:], completionHandler: nil)
          }
      }
-    public func bs_openTwitter(name:String?){
+     func bs_openTwitter(name:String?){
          //https://twitter.com/orta
          guard let twitterName = name else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let twitterURLWeb: URL = URL(string: "https://twitter.com/\(twitterName)")!
@@ -2441,11 +2489,11 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          }
      }
      
-    public func bs_openGooglePlus(path:String?){
+     func bs_openGooglePlus(path:String?){
          // https://plus.google.com/u/0/100711776131865357077
          // gplus://plus.google.com/u/0/100711776131865357077
          guard let pathString = path else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let googlePlusURLWeb: URL = URL(string: "https://plus.google.com/u/0/\(pathString)")!
@@ -2459,10 +2507,10 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
              UIApplication.shared.open(googlePlusURLWeb, options: [:], completionHandler: nil)
          }
      }
-    public func bs_openInstegram(path:String?){
+     func bs_openInstegram(path:String?){
          //https://www.instagram.com/shehabagency/?utm_source=ig_profile_share&igshid=3xmdz5ko8anq
          guard let pathString = path else {
-             Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+             AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              return
          }
          let instagramURLWeb: URL = URL(string: "https://www.instagram.com/\(pathString)")!
@@ -2477,7 +2525,7 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          }
      }
 
-    public func bs_openHttpLink(_ url:URL?){
+     func bs_openHttpLink(_ url:URL?){
          if let tempUrl:URL = url as? URL{
              self.bs_openHttpLink(url?.absoluteString) ;
          }else{
@@ -2485,7 +2533,7 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          }
      }
      
-     public func bs_openHttpLink(_ stringUrl:String?){
+      func bs_openHttpLink(_ stringUrl:String?){
          if stringUrl != nil {
              var tempStringURL:String = stringUrl!;
              if stringUrl!.lowercased().hasPrefix("http") ||  stringUrl!.lowercased().hasPrefix("https") {
@@ -2502,13 +2550,13 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
                      UIApplication.shared.open(url, options: [:], completionHandler: nil)
                  }
              }else{
-                 Alert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.CantNotOpenLink, nil))
+                 AppAlert.show(UIApplication.shared.bs_rootViewController,.error(AppTexts.Constant.cantNotOpenLink.string, nil))
              }
          }else{}
          
      }
      
-     public func bs_open(_ stringUrl:String?){
+      func bs_open(_ stringUrl:String?){
          if let tempStringUrl:String = stringUrl as? String {
              if let url:URL = URL.init(string:tempStringUrl) {
                  self.bs_open(url);
@@ -2520,7 +2568,7 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          
      }
 
-     public func bs_open(_ url:URL?){
+      func bs_open(_ url:URL?){
          if url != nil {
              if UIApplication.shared.canOpenURL(url!) {
                  if #available(iOS 10.0, *) {
@@ -2662,11 +2710,7 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
  /*    **UIAlertController**   */
 
   extension UIAlertController {
-     public enum DisplayType{
-     case show
-     case build
-     }
-     public class func bs_showActionSheet(_ display:DisplayType = DisplayType.show,sender:UIView,viewController: UIViewController,_ preferredStyle: UIAlertController.Style = .actionSheet, title: String, message: String, actions: [(String, UIAlertAction.Style)], completion: @escaping (_ index: Int) -> Void)->UIAlertController {
+     @discardableResult public class func bs_showActionSheet(sender:UIView,viewController: UIViewController,_ preferredStyle: UIAlertController.Style = .actionSheet, title: String, message: String, actions: [(String, UIAlertAction.Style)], completion: @escaping (_ index: Int) -> Void)->UIAlertController {
          let alertViewController = UIAlertController(title: title, message: message, preferredStyle:preferredStyle)
          for (index, (title, style)) in actions.enumerated() {
              let alertAction = UIAlertAction(title: title, style: style) { (_) in
@@ -2676,18 +2720,16 @@ public func bs_subtractLargeFontWithInRange(subtractFontValueEveryWorlds:Float,m
          }
          alertViewController.popoverPresentationController?.delegate = (viewController as? UIPopoverPresentationControllerDelegate)
          alertViewController.popoverPresentationController?.sourceView = sender
-         if display == .show{
          viewController.present(alertViewController, animated: true, completion: nil)
-         }
          return alertViewController
      }
-    public class func bs_showActionSheet(_ display:DisplayType = DisplayType.show,sender:UIView,viewController:UIViewController?=UIApplication.shared.bs_rootViewController,_ preferredStyle: UIAlertController.Style = .actionSheet,title:String,message:String,cancel:String,objects:[Any]?,converter:(Any)->String,selectHandler:@escaping (Int,Any)->Void,canceldHandler:(()->Void)?)->UIAlertController{
+      @discardableResult public class func bs_showActionSheet(sender:UIView,viewController:UIViewController?=UIApplication.shared.bs_rootViewController,_ preferredStyle: UIAlertController.Style = .actionSheet,title:String,message:String,cancel:String,objects:[Any]?,converter:(Any)->String,selectHandler:@escaping (Int,Any)->Void,canceldHandler:(()->Void)?)->UIAlertController{
          var actions: [(String, UIAlertAction.Style)] = []
          for object in objects ?? [] {
              actions.append((converter(object), UIAlertAction.Style.default))
          }
          actions.append((cancel, UIAlertAction.Style.cancel))
-     var alertViewController = UIAlertController.bs_showActionSheet(display,sender:sender,viewController:viewController!,preferredStyle, title:title, message:message, actions: actions) { (index) in
+     var alertViewController = UIAlertController.bs_showActionSheet(sender:sender,viewController:viewController!,preferredStyle, title:title, message:message, actions: actions) { (index) in
              if index == objects?.count ?? 0 {
                  // click cancel button
                  canceldHandler?()
@@ -2993,6 +3035,9 @@ public extension URL {
            let fileType:String=fileType{
              let fileURL:URL = tempLocalFolderUrl.appendingPathComponent(localeFileName).appendingPathExtension("\(fileType)")
              return fileURL;
+        }else
+        if let tempLocalFolderUrl:URL=tempLocalFolderUrl{
+            return tempLocalFolderUrl;
         }else{
             return nil;
         }
@@ -3324,33 +3369,47 @@ public extension FileManager {
         let fileURLs = try? contentsOfDirectory(at: documentsURL, includingPropertiesForKeys: nil, options: skipsHiddenFiles ? .skipsHiddenFiles : [] )
         return fileURLs
     }
-        // folder/subfolder/subfolder
-    func bs_createFolder(_ documentDirectory:SearchPathDirectory = .documentDirectory,folderName: String,createPath:Bool=true) -> URL? {
-            let fileManager = FileManager.default
-            // Get document directory for device, this should succeed
-            if let documentDirectory = fileManager.urls(for:documentDirectory,
-                                                        in: .userDomainMask).first {
-                // Construct a URL with desired folder name
-                let folderURL = documentDirectory.appendingPathComponent(folderName)
-                // If folder URL does not exist, create it
-                if createPath,!fileManager.fileExists(atPath: folderURL.path) {
-                    do {
-                        // Attempt to create folder
-                        try fileManager.createDirectory(atPath: folderURL.path,
-                                                        withIntermediateDirectories: true,
-                                                        attributes: nil)
-                    } catch {
-                        // Creation failed. Print error & return nil
-                        print(error.localizedDescription)
-                        return nil
-                    }
-                }
-                // Folder either exists, or was created. Return URL
-                return folderURL
+    // folder/subfolder/subfolder
+func bs_createFolder(_ documentDirectory:SearchPathDirectory = .documentDirectory,folderName: String,createPath:Bool=true) -> URL? {
+        let fileManager = FileManager.default
+        // Get document directory for device, this should succeed
+        if let documentDirectory = fileManager.urls(for:documentDirectory,
+                                                    in: .userDomainMask).first {
+            // Construct a URL with desired folder name
+            let folderURL = documentDirectory.appendingPathComponent(folderName)
+            // If folder URL does not exist, create it
+            if createPath{
+              let temp = self.bs_createFolderIfNotExist(url:folderURL)
             }
-            // Will only be called if document directory not found
-            return nil
+            // Folder either exists, or was created. Return URL
+            return folderURL
         }
+        // Will only be called if document directory not found
+        return nil
+    }
+    func bs_createFolderIfNotExist(url:URL?) -> URL? {
+        var tempURL = url;
+        if tempURL?.lastPathComponent.components(separatedBy:".").count ?? 0 >= 2{
+            tempURL?.deleteLastPathComponent()
+        }
+        if let url:URL = tempURL{
+            let fileManager = FileManager.default
+            if !fileManager.fileExists(atPath: url.path) {
+                do {
+                    // Attempt to create folder
+                    try fileManager.createDirectory(atPath: url.path,
+                                                    withIntermediateDirectories: true,
+                                                    attributes: nil)
+                } catch {
+                    // Creation failed. Print error & return nil
+                    print(error.localizedDescription)
+                    return nil
+                }
+            }
+            return url;
+        }
+        return nil;
+    }
     func bs_contentsOfDirectory(path:String) ->[String] {
         let docPath = Bundle.main.resourcePath! + "/" + path
         let fileManager = FileManager.default
@@ -3624,10 +3683,14 @@ public extension Date {
         return Calendar.current.dateComponents([.month], from: sinceDate, to: self).month
     }
 
-    func bs_days(sinceDate: Date) -> Int? {
-        return Calendar.current.dateComponents([.day], from: sinceDate, to: self).day
+    func bs_days(sinceDate: Date,includeStartDate:Bool=false) -> Int? {
+        let newSinceDate = includeStartDate ? Calendar.current.date(byAdding:.day, value: -1, to: sinceDate):sinceDate
+        if let newSinceDate:Date = newSinceDate{
+            return Calendar.current.dateComponents([.day], from: newSinceDate, to: self).day
+        }else{
+            return  nil
+        }
     }
-
     func bs_hours(sinceDate: Date) -> Int? {
         return Calendar.current.dateComponents([.hour], from: sinceDate, to: self).hour
     }
@@ -3887,4 +3950,23 @@ public extension Substring{
         return String(self);
     }
 }
+
+
+
+//// Get current date
+//let dateA = Date()
+//
+//// Get a later date (after a couple of milliseconds)
+//let dateB = Date()
+//// Compare them using switch
+//switch dateA.compare(dateB) {
+//    case .orderedAscending     :   print("Date A is earlier than date B")
+//    case .orderedDescending    :   print("Date A is later than date B")
+//    case .orderedSame          :   print("The two dates are the same")
+//}
+//
+//// Compare them using if
+//if dateA.compare(dateB) == .orderedAscending {
+//    datePickerTo.date = datePicker.date
+//}
 

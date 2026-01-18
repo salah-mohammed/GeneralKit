@@ -3,27 +3,42 @@ PODS:
   - AlamofireObjectMapper (6.2.0):
     - Alamofire (= 5.0.0-rc.2)
     - ObjectMapper (~> 3.5.1)
-  - AppTexts (0.0.1)
+  - AppTexts (0.0.2)
+  - DateToolsSwift (5.0.0)
   - MBProgressHUD (1.2.0)
   - ObjectMapper (3.5.3)
-  - SalahUtility (0.0.14):
+  - "ObjectMapper+Realm (1.2)":
+    - ObjectMapper
+    - RealmSwift
+  - Realm (10.28.7):
+    - Realm/Headers (= 10.28.7)
+  - Realm/Headers (10.28.7)
+  - RealmSwift (10.28.7):
+    - Realm (= 10.28.7)
+  - SalahUtility (0.0.16):
     - AppTexts
 
 DEPENDENCIES:
-  - Alamofire
-  - Alamofire (~> 5.0.0-rc.2)
+  - Alamofire (= 5.0.0-rc.2)
   - AlamofireObjectMapper
   - AppTexts (from `https://github.com/salah-mohammed/AppTexts.git`)
+  - DateToolsSwift
   - MBProgressHUD
   - ObjectMapper
+  - "ObjectMapper+Realm"
+  - RealmSwift (= 10.28.7)
   - SalahUtility (from `https://github.com/salah-mohammed/SalahUtility.git`)
 
 SPEC REPOS:
   trunk:
     - Alamofire
     - AlamofireObjectMapper
+    - DateToolsSwift
     - MBProgressHUD
     - ObjectMapper
+    - "ObjectMapper+Realm"
+    - Realm
+    - RealmSwift
 
 EXTERNAL SOURCES:
   AppTexts:
@@ -33,20 +48,24 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   AppTexts:
-    :commit: 7db7f8b71d8ed59ff5142ec4da24c8d771e7165d
+    :commit: 2eb0b33c2790db128db9e0f01052b0c77411cf2a
     :git: https://github.com/salah-mohammed/AppTexts.git
   SalahUtility:
-    :commit: 928363b871f6edd5d1445cd13dc933d188963893
+    :commit: b1de2f8dc053767984028023bf91c21202385489
     :git: https://github.com/salah-mohammed/SalahUtility.git
 
 SPEC CHECKSUMS:
   Alamofire: f9450d3c7f6bea2ad62e7a541c3e9b186c7991d6
   AlamofireObjectMapper: 74d1440c92c42bbcc2b5f4dc81654ac095ec669f
-  AppTexts: 44546f1c429ac7a166e0ed96dafd3bb65ca9a25c
+  AppTexts: ae36eecd6b9a41458ceb60229c49ea11a6ad0cc5
+  DateToolsSwift: 4207ada6ad615d8dc076323d27037c94916dbfa6
   MBProgressHUD: 3ee5efcc380f6a79a7cc9b363dd669c5e1ae7406
   ObjectMapper: 97111c97e054a6ee25917662106689f0b4127b37
-  SalahUtility: 21678348865de36efbee5d1f3a53efd73c79d5bf
+  "ObjectMapper+Realm": 0f8d0ac5b0e87ba63d2d0bea76a111b4eae98b9a
+  Realm: d1d5ad078b9c1d22f99f7f7f2e692b548b518f24
+  RealmSwift: 7c38e0acca7d3df9cc60d79c073ef68245351d0e
+  SalahUtility: fe81d1fff557d98dafc3f5b5976f6f937f49b656
 
-PODFILE CHECKSUM: c2f1f220d6a557c25a749f58d08dd905f4aed78c
+PODFILE CHECKSUM: 6cf64a29cfa95969b74b0bed910b4cd52302dc95
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.16.2

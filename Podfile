@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 #source 'https://github.com/CocoaPods/Specs.git'
 def custom_pods
-  pod 'Alamofire', '5.9'
+  pod 'Alamofire', '5.0.0-rc.2'
   pod 'ObjectMapper'
   pod 'SalahUtility', :git => 'https://github.com/salah-mohammed/SalahUtility.git'
-  pod 'AlamofireObjectMapper', :git =>'https://github.com/salah-mohammed/AlamofireObjectMapper.git'
+  pod 'AlamofireObjectMapper'#, :git =>'https://github.com/salah-mohammed/AlamofireObjectMapper.git'
   pod 'AppTexts', :git => 'https://github.com/salah-mohammed/AppTexts.git'
   
-  pod 'RealmSwift'
+  pod 'RealmSwift','10.28.7'
   pod 'ObjectMapper+Realm'#,:git =>'https://github.com/salah-mohammed/ObjectMapper-Realm.git'
   pod 'DateToolsSwift'
 end

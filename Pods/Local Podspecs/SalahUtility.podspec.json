@@ -1,6 +1,6 @@
 {
   "name": "SalahUtility",
-  "version": "0.0.14",
+  "version": "0.0.16",
   "summary": "SalahUtility",
   "description": "SalahUtility",
   "homepage": "https://github.com/salah-mohammed/SalahUtility",
@@ -14,7 +14,7 @@
   },
   "source": {
     "git": "https://github.com/salah-mohammed/SalahUtility.git",
-    "tag": "0.0.14",
+    "tag": "0.0.16",
     "branch": "master"
   },
   "source_files": [
@@ -29,9 +29,7 @@
     ]
   },
   "dependencies": {
-    "AppTexts": [
-
-    ]
+    "AppTexts": []
   },
   "pod_target_xcconfig": {
     "SWIFT_VERSION": "5.0"

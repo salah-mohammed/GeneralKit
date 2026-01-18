@@ -9,9 +9,8 @@ import Foundation
 import UIKit
 import AppTexts
 public enum Element{
-    case text(((UITextField) -> Void)?)
-    case button(String,UIAlertAction.Style,((UIAlertAction) -> Void)?)
-    
+    case text(((UITextField,UIAlertController) -> Void)?)
+    case button(String,UIAlertAction.Style,((UIAlertAction,UIAlertController) -> Void)?)
 }
 public class AlertBuilder{
     private let viewController: UIViewController
@@ -55,10 +54,10 @@ public class AlertBuilder{
         for item in self.elements{
             switch item {
             case .text(let configurationHandler):
-                alert.addTextField(configurationHandler: configurationHandler)
+                alert.addTextField(configurationHandler:{ field in configurationHandler?(field,alert)})
                 break
             case .button(let title, let style, let action):
-                alert.addAction(UIAlertAction.init(title: title, style: style, handler: action))
+                alert.addAction(UIAlertAction.init(title: title, style: style, handler:{ button in action?(button,alert)}))
                 break
             }
         }
@@ -73,22 +72,22 @@ public class AlertBuilder{
 }
 //->Need array of elements
 
-public enum Alert{
+public enum AppAlert{
     // (message,okHandler)
-    case error(String?,((UIAlertAction) -> Void)?)
+    case error(String?,((UIAlertAction,UIAlertController) -> Void)?)
     // (title,fieldName,okHandler)
-    case fieldRequired(title:String,fieldName:String,((UIAlertAction) -> Void)?)
+    case fieldRequired(title:String,fieldName:String,((UIAlertAction,UIAlertController) -> Void)?)
 //    case normal2Actions(String,String,(String?,((UIAlertAction) -> Void)?),(String?,((UIAlertAction) -> Void)?))
     // (message,okHandler)
-    case sucess(String,((UIAlertAction) -> Void)?)
+    case sucess(String,((UIAlertAction,UIAlertController) -> Void)?)
     // (message,okHandler)
-    case attention(String?,((UIAlertAction) -> Void)?)
+    case attention(String?,((UIAlertAction,UIAlertController) -> Void)?)
     // (message,yesHandler,noHandler)
     case yesOrNo(String?,String,
-                 yes:(String?,((UIAlertAction) -> Void)?),
-                 no:(String?,((UIAlertAction) -> Void)?))
+                 yes:(String?,((UIAlertAction,UIAlertController) -> Void)?),
+                 no:(String?,((UIAlertAction,UIAlertController) -> Void)?))
     // (title,message,okHandler)
-    case normal(String,String,((UIAlertAction) -> Void)?)
+    case normal(String,String,((UIAlertAction,UIAlertController) -> Void)?)
     // (title,message,elements,cancelAction)
     case elements(String,String,[Element])
 
@@ -97,41 +96,42 @@ public enum Alert{
         case  .fieldRequired(let title,let message,let action):
             return title
         case .error(_, _):
-            return AppTexts.Error
+            return AppTexts.Constant.error.string
         case .sucess(_, _):
-            return AppTexts.DoneSuccessfully
+            return AppTexts.Constant.alertDoneSuccessfully.string
         case .attention(_, _):
-            return AppTexts.Attention
+            return AppTexts.Constant.attention.string
         case .normal(let title,_, _):
             return title
         case .yesOrNo(let title, _, yes: _, no: _):
-            return title ?? AppTexts.Attention
+            return title ?? AppTexts.Constant.attention.string
         case .elements(let title, _, _):
             return title
         }
  }
-    static public func show(_ viewController:UIViewController? = nil,_ alertType : Alert){
-    if let vc = Alert.viewController ?? viewController{
+    static public func show(_ viewController:UIViewController? = nil,_ alertType : AppAlert){
+        
+    if let vc = AppAlert.viewController ?? viewController{
         let alert = AlertBuilder.init(viewController: vc, style: .alert)
         alert.title(alertType.title)
         switch alertType{
         case .error(let message, let action):
-            alert.message(message ?? AppTexts.AnErrorOccurred).element(Element.button(AppTexts.Ok, .default, action))
+            alert.message(message ?? AppTexts.Constant.anErrorOccurred.string).element(Element.button(AppTexts.Constant.ok.string, .default, action))
             break
         case .fieldRequired(_,let message, let action):
-            alert.message(Validate.fieldRequired(message) ?? "").element(Element.button(AppTexts.Ok, .default, action))
+            alert.message(Validate.fieldRequired(message) ?? "").element(Element.button(AppTexts.Constant.ok.string, .default, action))
             break
         case .sucess(let message, let action):
-            alert.message(message).element(Element.button(AppTexts.Ok, .default, action))
+            alert.message(message).element(Element.button(AppTexts.Constant.ok.string, .default, action))
             break
         case .attention(let message, let action):
-            alert.message(message ?? AppTexts.AnErrorOccurred).element(Element.button(AppTexts.Ok, .default, action))
+            alert.message(message ?? AppTexts.Constant.anErrorOccurred.string).element(Element.button(AppTexts.Constant.ok.string, .default, action))
             break
         case .normal(_ ,let message, let action):
-            alert.message(message).element(Element.button(AppTexts.Ok, .default, action))
+            alert.message(message).element(Element.button(AppTexts.Constant.ok.string, .default, action))
             break
         case .yesOrNo(_,let message, yes: let yes, no: let no):
-            alert.message(message).element(Element.button(yes.0 ?? AppTexts.Yes, .default, yes.1)).element(Element.button(no.0 ?? AppTexts.No, .cancel, no.1))
+            alert.message(message).element(Element.button(yes.0 ?? AppTexts.Constant.yes.string, .default, yes.1)).element(Element.button(no.0 ?? AppTexts.Constant.no.string, .cancel, no.1))
             break
         case .elements(_,let message,let elements):
             alert.message(message).elements(elements)
@@ -148,6 +148,3 @@ public enum Alert{
     }
 }
 #endif
-
-// connect app router
-// add alert prefix names

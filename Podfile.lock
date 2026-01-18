@@ -10,11 +10,11 @@ PODS:
   - "ObjectMapper+Realm (1.2)":
     - ObjectMapper
     - RealmSwift
-  - Realm (20.0.1):
-    - Realm/Headers (= 20.0.1)
-  - Realm/Headers (20.0.1)
-  - RealmSwift (20.0.1):
-    - Realm (= 20.0.1)
+  - Realm (10.28.7):
+    - Realm/Headers (= 10.28.7)
+  - Realm/Headers (10.28.7)
+  - RealmSwift (10.28.7):
+    - Realm (= 10.28.7)
   - SalahUtility (0.0.16):
     - AppTexts
 
@@ -26,7 +26,7 @@ DEPENDENCIES:
   - MBProgressHUD
   - ObjectMapper
   - "ObjectMapper+Realm"
-  - RealmSwift
+  - RealmSwift (= 10.28.7)
   - SalahUtility (from `https://github.com/salah-mohammed/SalahUtility.git`)
 
 SPEC REPOS:
@@ -48,10 +48,10 @@ EXTERNAL SOURCES:
 
 CHECKOUT OPTIONS:
   AppTexts:
-    :commit: e7edef5b20d995e632cbb7deaa2e153c31fd7edc
+    :commit: 2eb0b33c2790db128db9e0f01052b0c77411cf2a
     :git: https://github.com/salah-mohammed/AppTexts.git
   SalahUtility:
-    :commit: 8694c1b735701218f01ffb909f48e670f0235978
+    :commit: b1de2f8dc053767984028023bf91c21202385489
     :git: https://github.com/salah-mohammed/SalahUtility.git
 
 SPEC CHECKSUMS:
@@ -62,10 +62,10 @@ SPEC CHECKSUMS:
   MBProgressHUD: 3ee5efcc380f6a79a7cc9b363dd669c5e1ae7406
   ObjectMapper: 97111c97e054a6ee25917662106689f0b4127b37
   "ObjectMapper+Realm": 0f8d0ac5b0e87ba63d2d0bea76a111b4eae98b9a
-  Realm: 9572204903ef28caeb3c03bb30c1147f354ee3e7
-  RealmSwift: d230b44017a55a1ba97de6a944da1fe3bedb92b5
+  Realm: d1d5ad078b9c1d22f99f7f7f2e692b548b518f24
+  RealmSwift: 7c38e0acca7d3df9cc60d79c073ef68245351d0e
   SalahUtility: fe81d1fff557d98dafc3f5b5976f6f937f49b656
 
-PODFILE CHECKSUM: 0dd153c7e6cd177cc61241812eead7b6088f9107
+PODFILE CHECKSUM: 6cf64a29cfa95969b74b0bed910b4cd52302dc95
 
 COCOAPODS: 1.16.2
