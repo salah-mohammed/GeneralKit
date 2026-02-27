@@ -492,25 +492,3 @@ it is very important framework for IOS developers to create IOS project with min
 > Need help integrating **GeneralKit** into your app, customizing features, or speeding up delivery?  
 > I offer **one-on-one premium support** and consulting for Swift projects.  
 
-
-
-
-
-## ❤️ Support GeneralKit  & Commercial Services
-I’m building and maintaining GeneralKit in my free time to help developers save hours of work.  
-If you find it useful, please consider:
-
-Even $5 helps me keep improving the library and adding features.
-
-* [Buy me acoffee](https://buymeacoffee.com/salahalimou).
-<a href="https://buymeacoffee.com/salahalimou">
-    <img width="25%" alt="yellow-button" src="https://user-images.githubusercontent.com/1888355/146226808-eb2e9ee0-c6bd-44a2-a330-3bbc8a6244cf.png">
-</a>
-
-* [GitHub Sponsor](https://buymeacoffee.com/salahalimou).
-<a href="https://github.com/sponsors/salah-mohammed">
-    <img width="25%" alt="GitHub Sponsors" src="https://img.shields.io/badge/Sponsor%20on%20GitHub-💖-brightgreen?style=for-the-badge">
-</a>
-
-
-
