@@ -140,7 +140,7 @@ Pod::Spec.new do |s|
   s.dependency "ObjectMapper"
   s.dependency "AlamofireObjectMapper"
 
-  s.dependency "SalahUtility"
+  s.dependency "SwiftUtility"
   s.dependency "AppTexts"
 
 s.pod_target_xcconfig = { 'SWIFT_VERSION' => '5.0' }

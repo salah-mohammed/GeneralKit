@@ -3,7 +3,7 @@
 def custom_pods
   pod 'Alamofire', '5.9'
   pod 'ObjectMapper'
-  pod 'SalahUtility', :git => 'https://github.com/salah-mohammed/SalahUtility.git'
+  pod 'SwiftUtility', :git => 'https://github.com/salah-mohammed/SwiftUtility.git'
   pod 'AlamofireObjectMapper', :git =>'https://github.com/salah-mohammed/AlamofireObjectMapper.git'
   pod 'AppTexts', :git => 'https://github.com/salah-mohammed/AppTexts.git'
   
