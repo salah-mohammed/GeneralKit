@@ -481,14 +481,3 @@ class OffsetUserListViewModel:NSObject,ObservableObject{
 #Result:
 it is very important framework for IOS developers to create IOS project with minimum code.
 
-# Developer's information to communicate
-
-- salahalimohamed1995@gmail.com
-- https://www.facebook.com/salah.shaker.7
-- +201096710204 (whatsApp And PhoneNumber)
-- https://www.linkedin.com/in/salah-mohamed-676b6a17a (Linkedin)
-- https://www.upwork.com/freelancers/~01d5d99dadac372b6d (Upwork)
-> 💼 **Premium Support Available**  
-> Need help integrating **GeneralKit** into your app, customizing features, or speeding up delivery?  
-> I offer **one-on-one premium support** and consulting for Swift projects.  
-
