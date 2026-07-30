@@ -9,7 +9,7 @@ import Foundation
 import Alamofire
 import ObjectMapper
 import AlamofireObjectMapper
-import SalahUtility
+import SwiftUtility
 
 public protocol PaginationManagerProtocol:NSObjectProtocol{
 var hasNextPage:Bool{get}

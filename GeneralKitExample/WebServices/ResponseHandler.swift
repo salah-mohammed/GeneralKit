@@ -10,7 +10,7 @@ import GeneralKit
 import Alamofire
 import ObjectMapper
 import AlamofireObjectMapper
-import SalahUtility
+import SwiftUtility
 public let mappingDateFormate = ""
 
 extension RequestOperationBuilder<BaseResponse> {
