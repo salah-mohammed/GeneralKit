@@ -39,7 +39,7 @@ Pod::Spec.new do |s|
 
   s.license      = ""
   # s.license      = { :type => "", :file => "" }
-
+  s.author             = { "" => "" }
 
   # ――― Author Metadata  ――――――――――――――――――――――――――――――――――――――――――――――――――――――――― #
   #
