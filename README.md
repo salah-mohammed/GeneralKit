@@ -1,9 +1,6 @@
 # GeneralKit 🚀
 A complete Swift framework to supercharge networking and data handling in UIKit & SwiftUI.
 
-[![Swift](https://img.shields.io/badge/Swift-5.0+-orange.svg)](#)
-[![iOS](https://img.shields.io/badge/iOS-13+-blue.svg)](#)
-[![GitHub stars](https://img.shields.io/github/stars/salah-mohammed/GeneralKit?style=social)](#)
 
 
 # Why Use This?
