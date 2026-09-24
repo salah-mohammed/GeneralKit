@@ -208,7 +208,7 @@ open class GeneralCollectionView: UICollectionView,GeneralListViewProrocol,Gener
     public func numberOfSections(in collectionView: UICollectionView) -> Int {
         return self.objects.count
     }
-    public func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+    open func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let size = self.objects.bs_get(indexPath.section)?.bs_get(indexPath.row)?.cellSize ?? self.itemSize ?? CGSize(width:1, height:1);
         return size
     }
