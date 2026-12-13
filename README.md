@@ -39,6 +39,11 @@ A complete Swift framework to supercharge networking and data handling in UIKit 
 1. **Add via CocoaPods**
 ```ruby
 pod 'GeneralKit', :git => "https://github.com/salah-mohammed/GeneralKit.git"
+pod 'SwiftUtility', :git => 'https://github.com/salah-mohammed/SwiftUtility.git'
+pod 'AppTexts', :git => 'https://github.com/salah-mohammed/AppTexts.git'
+pod 'Alamofire', '5.9'
+pod 'ObjectMapper'
+pod 'AlamofireObjectMapper', :git =>'https://github.com/salah-mohammed/AlamofireObjectMapper.git'
 
 ```
 

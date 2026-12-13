@@ -59,6 +59,7 @@ public class PaginationManager<T:Mappable>:NSObject,ObservableObject,PaginationM
     public var hasNextPageHandler:CheckPagainatorHandler?
     public var currentPageHandler:CurrentPageHandler?
     public var requestOperationSettingsHandler:RequestOperationSettingsHandler?
+    public var encoding:ParameterEncoding =  URLEncoding.default
 
     public func getOffsetValue(limit:Int?)->Int?{
         if let limit:Int=limit,
@@ -96,6 +97,7 @@ public class PaginationManager<T:Mappable>:NSObject,ObservableObject,PaginationM
     }
     private func paginatorRequest(){
         self.requestBuilder = RequestOperationBuilder<T>.init();
+        self.requestBuilder.encoding=self.encoding
         self.requestBuilder.showLoader = self.showLoader
         self.baseRequest?.page=self.currentPage?.bs_string ?? "1"
         self.baseRequest?.offset=self.getOffsetValue(limit:self.baseRequest?.limit)
@@ -135,6 +137,10 @@ public class PaginationManager<T:Mappable>:NSObject,ObservableObject,PaginationM
     @discardableResult public func responseHandler(_ responseHandler:RequestOperationBuilder<T>.FinishHandler?)->Self{
         self.responseHandler=responseHandler;
         return self
+    }
+    @discardableResult public func encoding(_ encoding:ParameterEncoding)->Self{
+        self.encoding=encoding;
+        return self;
     }
 }
 
